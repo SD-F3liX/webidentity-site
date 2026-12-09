@@ -77,8 +77,22 @@ if ($origin !== '') {
     }
 }
 
+// Limba paginii de pe care a fost trimis formularul (pentru mesajele de răspuns)
+$lang = clean($_POST['lang'] ?? 'ro', 2);
+$T = [
+    'ro' => ['ok' => 'Mulțumim! Am primit cererea și revenim în cel mult o zi lucrătoare.', 'rate' => 'Prea multe cereri. Te rugăm să încerci din nou în câteva minute.', 'check' => 'Verifică câmpurile marcate.', 'fail' => 'Cererea nu a putut fi trimisă acum. Scrie-ne direct la '],
+    'en' => ['ok' => 'Thank you! We have received your request and will reply within one working day at most.', 'rate' => 'Too many requests. Please try again in a few minutes.', 'check' => 'Please check the highlighted fields.', 'fail' => 'Your request could not be sent right now. Email us directly at '],
+    'es' => ['ok' => '¡Gracias! Hemos recibido tu solicitud y te responderemos en un máximo de un día laborable.', 'rate' => 'Demasiadas solicitudes. Inténtalo de nuevo en unos minutos.', 'check' => 'Revisa los campos marcados.', 'fail' => 'No se ha podido enviar la solicitud ahora. Escríbenos directamente a '],
+    'fr' => ['ok' => 'Merci ! Nous avons bien reçu votre demande et vous répondrons sous un jour ouvré au plus.', 'rate' => 'Trop de demandes. Merci de réessayer dans quelques minutes.', 'check' => 'Vérifiez les champs signalés.', 'fail' => "La demande n'a pas pu être envoyée pour le moment. Écrivez-nous directement à "],
+    'de' => ['ok' => 'Vielen Dank! Wir haben Ihre Anfrage erhalten und antworten innerhalb von höchstens einem Werktag.', 'rate' => 'Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut.', 'check' => 'Bitte prüfen Sie die markierten Felder.', 'fail' => 'Die Anfrage konnte gerade nicht gesendet werden. Schreiben Sie uns direkt an '],
+];
+if (!isset($T[$lang])) {
+    $lang = 'ro';
+}
+$T = $T[$lang];
+
 // 3. Honeypot + capcană de timp: boții primesc „succes” fără ca mesajul să fie trimis
-$success = ['ok' => true, 'message' => 'Mulțumim! Am primit cererea și revenim în cel mult o zi lucrătoare.'];
+$success = ['ok' => true, 'message' => $T['ok']];
 if (clean($_POST['website_url'] ?? '') !== '') {
     respond(200, $success);
 }
@@ -105,7 +119,7 @@ session_start(['cookie_httponly' => true, 'cookie_secure' => !empty($_SERVER['HT
 $sessionHits = array_filter((array) ($_SESSION['hits'] ?? []), static fn($t) => is_int($t) && $t > $now - RATE_WINDOW);
 
 if (count($hits) >= RATE_LIMIT || count($sessionHits) >= RATE_LIMIT) {
-    respond(429, ['ok' => false, 'message' => 'Prea multe cereri. Te rugăm să încerci din nou în câteva minute.']);
+    respond(429, ['ok' => false, 'message' => $T['rate']]);
 }
 
 // 5. Validare
@@ -154,7 +168,7 @@ if (($_POST['acord'] ?? '') !== 'da') {
 }
 
 if ($errors !== []) {
-    respond(422, ['ok' => false, 'message' => 'Verifică câmpurile marcate.', 'errors' => $errors]);
+    respond(422, ['ok' => false, 'message' => $T['check'], 'errors' => $errors]);
 }
 
 // 5b. Filtru anti-spam. Cererile suspecte NU se aruncă: se salvează în panou cu statusul „Spam”
@@ -201,6 +215,7 @@ $body = implode("\n", [
     'Industrie:  ' . $industry,
     'Buget:      ' . $budget,
     'Termen:     ' . $timeline,
+    'Limba:      ' . strtoupper($lang),
     str_repeat('-', 48),
     'Mesaj:',
     $message ?: '—',
@@ -245,7 +260,7 @@ if ($isSpam) {
     respond(200, $success); // robotul primește „succes” și nu află că a fost filtrat
 }
 if (!$sent && !$saved) {
-    respond(500, ['ok' => false, 'message' => 'Cererea nu a putut fi trimisă acum. Scrie-ne direct la ' . MAIL_TO . '.']);
+    respond(500, ['ok' => false, 'message' => $T['fail'] . MAIL_TO . '.']);
 }
 
 respond(200, $success);
