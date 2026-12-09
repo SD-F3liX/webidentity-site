@@ -271,6 +271,8 @@ if ($v === 'cereri') {
     if (isset(STATUSES[$f])) {
         $where[] = 'status = ?';
         $args[] = $f;
+    } else {
+        $where[] = "status != 'spam'";
     }
     if ($q !== '') {
         $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR company LIKE ? OR message LIKE ?)';
@@ -280,7 +282,7 @@ if ($v === 'cereri') {
     $st->execute($args);
     $list = $st->fetchAll();
     $counts = $pdo->query('SELECT status, COUNT(*) c FROM leads GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
-    $chips = '<a href="' . url(['v' => 'cereri']) . '"' . ($f === '' ? ' aria-current="true"' : '') . '>Toate (' . n(array_sum($counts)) . ')</a>';
+    $chips = '<a href="' . url(['v' => 'cereri']) . '"' . ($f === '' ? ' aria-current="true"' : '') . '>Toate (' . n(array_sum($counts) - (int) ($counts['spam'] ?? 0)) . ')</a>';
     foreach (STATUSES as $k => $l) {
         $chips .= '<a href="' . url(['v' => 'cereri', 'status' => $k]) . '"' . ($f === $k ? ' aria-current="true"' : '') . '>' . h($l) . ' (' . n((int) ($counts[$k] ?? 0)) . ')</a>';
     }
@@ -316,7 +318,7 @@ $all = static function (string $sql, array $a = []) use ($pdo) {
 
 $views = (int) $one('SELECT COUNT(*) FROM hits WHERE day >= ?', [$from]);
 $visitors = (int) $one('SELECT COUNT(*) FROM (SELECT DISTINCT day, visitor FROM hits WHERE day >= ?)', [$from]);
-$leadsN = (int) $one('SELECT COUNT(*) FROM leads WHERE created_at >= ?', [$from . ' 00:00:00']);
+$leadsN = (int) $one("SELECT COUNT(*) FROM leads WHERE status != 'spam' AND created_at >= ?", [$from . ' 00:00:00']);
 $newLeads = (int) $one("SELECT COUNT(*) FROM leads WHERE status = 'nou'");
 $conv = $visitors > 0 ? round($leadsN / $visitors * 100, 1) : 0;
 
@@ -373,7 +375,7 @@ $pages = $all('SELECT path, COUNT(*) v, COUNT(DISTINCT day || visitor) u FROM hi
 $refs = $all("SELECT CASE WHEN ref_host = '' THEN '(direct / necunoscut)' ELSE ref_host END ref_host, COUNT(*) v, COUNT(DISTINCT day || visitor) u FROM hits WHERE day >= ? GROUP BY 1 ORDER BY v DESC LIMIT 15", [$from]);
 $devs = $all("SELECT CASE WHEN device = '' THEN '(necunoscut)' ELSE device END device, COUNT(*) v, COUNT(DISTINCT day || visitor) u FROM hits WHERE day >= ? GROUP BY 1 ORDER BY v DESC", [$from]);
 $utms = $all("SELECT utm_source, COUNT(*) v FROM hits WHERE day >= ? AND utm_source != '' GROUP BY 1 ORDER BY v DESC LIMIT 10", [$from]);
-$recent = $all('SELECT id, created_at, name, services, status FROM leads ORDER BY id DESC LIMIT 5');
+$recent = $all("SELECT id, created_at, name, services, status FROM leads WHERE status != 'spam' ORDER BY id DESC LIMIT 5");
 
 $ranges = '';
 foreach ([1 => 'Azi', 7 => '7 zile', 30 => '30 de zile', 90 => '90 de zile', 365 => '12 luni'] as $k => $l) {
