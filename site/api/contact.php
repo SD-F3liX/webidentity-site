@@ -2,9 +2,10 @@
 /**
  * WebIdentity.ro — backend configurator de proiect (PHP 8.2+)
  * Validare + sanitizare, honeypot, capcană de timp, limitare de rată, răspuns JSON.
- * Trimite cererea către office@webidentity.ro prin mail() (cPanel).
+ * Salvează cererea în baza de date (panoul /admin/) și o trimite pe email la office@webidentity.ro prin mail() (cPanel).
  */
 declare(strict_types=1);
+require __DIR__ . '/_lib/db.php';
 
 const MAIL_TO      = 'office@webidentity.ro';
 const MAIL_FROM    = 'no-reply@webidentity.ro';   // trebuie să existe pe domeniu (SPF/DKIM)
@@ -171,7 +172,8 @@ $body = implode("\n", [
     'Mesaj:',
     $message ?: '—',
     str_repeat('-', 48),
-    'Trimis: ' . date('Y-m-d H:i:s') . ' | IP: ' . $ip,
+    'Trimis: ' . wi_now(),
+    'Toate cererile: https://webidentity.ro/admin/',
 ]);
 
 $subject = '=?UTF-8?B?' . base64_encode('Cerere proiect: ' . $name . ' (' . implode(', ', $services) . ')') . '?=';
@@ -186,12 +188,24 @@ $headers = implode("\r\n", [
 
 $sent = @mail(MAIL_TO, $subject, $body, $headers, '-f' . MAIL_FROM);
 
+// 7. Salvare în baza de date: cererea nu se pierde nici dacă emailul nu pleacă
+$saved = false;
+try {
+    $page = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH);
+    wi_db()->prepare('INSERT INTO leads (created_at, name, email, phone, company, services, industry, budget, timeline, message, page, emailed)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([wi_now(), $name, $email, $phone, $company, implode(', ', $services), $industry, $budget, $timeline, $message, substr($page, 0, 150), $sent ? 1 : 0]);
+    $saved = true;
+} catch (Throwable) {
+    // dacă baza de date nu e disponibilă, rămâne emailul
+}
+
 $hits[] = $now;
 @file_put_contents($rateFile, json_encode(array_values($hits)), LOCK_EX);
 $sessionHits[] = $now;
 $_SESSION['hits'] = array_values($sessionHits);
 
-if (!$sent) {
+if (!$sent && !$saved) {
     respond(500, ['ok' => false, 'message' => 'Cererea nu a putut fi trimisă acum. Scrie-ne direct la ' . MAIL_TO . '.']);
 }
 

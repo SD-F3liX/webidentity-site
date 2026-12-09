@@ -1,0 +1,1 @@
+(()=>{if(navigator.webdriver||!navigator.sendBeacon)return;let e=location.pathname;if(e.startsWith(`/admin`)||e.startsWith(`/api`))return;let t=new URLSearchParams(location.search).get(`utm_source`)||``,n=JSON.stringify({p:e,r:document.referrer,u:t.slice(0,50),w:screen.width});navigator.sendBeacon(`/api/hit.php`,new Blob([n],{type:`text/plain`}))})();
