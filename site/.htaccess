@@ -1,0 +1,91 @@
+# ==========================================================================
+# WebIdentity.ro — configurare Apache / LiteSpeed (shared hosting cPanel)
+# ==========================================================================
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType font/woff2 .woff2
+AddType image/avif .avif
+AddType image/webp .webp
+AddType text/plain .txt
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. HTTP -> HTTPS (doar pe domeniul real, ca să nu afecteze testarea locală)
+  RewriteCond %{HTTP_HOST} ^(www\.)?webidentity\.ro$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://webidentity.ro%{REQUEST_URI} [L,R=301,NE]
+
+  # 2. www -> non-www
+  RewriteCond %{HTTP_HOST} ^www\.webidentity\.ro$ [NC]
+  RewriteRule ^ https://webidentity.ro%{REQUEST_URI} [L,R=301,NE]
+
+  # 3. URL-uri curate: /pagina/index.html -> /pagina/ și /pagina.html -> /pagina/
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [L,R=301,NE]
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
+  RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+  RewriteRule ^ /%1/ [L,R=301,NE]
+
+  # 4. /pagina (fără slash) -> /pagina/ dacă există folderul
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Compresie: Brotli (dacă există) + Gzip
+# --------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript application/json application/xml application/ld+json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml application/ld+json image/svg+xml
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Cache agresiv pentru resurse statice (CSS/JS au ?v=hash la fiecare build)
+# --------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|avif|webp|jpe?g|png)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Headere de securitate
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  <If "%{HTTPS} == 'on'">
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  </If>
+  Header unset X-Powered-By
+</IfModule>
+
+# Fișiere ascunse / de configurare inaccesibile
+<FilesMatch "^\.|\.(md|yml|yaml|mjs|json|lock|log)$">
+  Require all denied
+</FilesMatch>

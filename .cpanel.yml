@@ -1,0 +1,7 @@
+---
+# Generat automat de GitHub. cPanel → Git Version Control → „Deploy HEAD Commit” copiază site-ul în ~/public_html/
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R site/. $DEPLOYPATH

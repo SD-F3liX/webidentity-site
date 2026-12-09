@@ -1,0 +1,5 @@
+Fonturi incluse local (variabile, woff2), sursa: Fontsource (Google Fonts).
+- Space Grotesk — SIL Open Font License 1.1
+- Inter — SIL Open Font License 1.1
+- JetBrains Mono — SIL Open Font License 1.1
+Toate permit folosirea gratuită pe website-uri, inclusiv comerciale.

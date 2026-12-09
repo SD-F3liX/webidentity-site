@@ -1,0 +1,28 @@
+# WEB IDENTITY
+
+> WEB IDENTITY este o agenție digitală din Craiova care oferă servicii de web design, SEO, publicitate online, branding și aplicații CRM personalizate în toată România.
+
+Agenție din Craiova, pe piață din 2020 (EVERY WEBIDENTITY S.R.L., CUI 43337612), cu acoperire în toată România. Contact: office@webidentity.ro · +40 773 316 176 · Facebook: https://www.facebook.com/everywebidentity · Instagram: https://www.instagram.com/everywebidentity/
+
+## Servicii
+- [Branding & identitate vizuală](https://webidentity.ro/servicii/branding-identitate-vizuala/): de la 100 €. WEB IDENTITY oferă servicii de branding și identitate vizuală pentru antreprenori, companii și branduri personale din Craiova și toată România. Serviciile includ realizarea logo-ului de la 100 €, identitate vizuală la 990 € și brand book complet de la 1.790 €, toate disponibile cu plată unică.
+- [Website-uri & magazine online](https://webidentity.ro/servicii/creare-website-magazine-online/): de la 790 €. WEB IDENTITY dezvoltă website-uri de prezentare și magazine online pentru firme, clinici și antreprenori din Craiova și toată România. Serviciile includ design responsive, dezvoltare web și optimizare SEO tehnică. Prețurile pornesc de la 790 € pentru un website și 1.590 € pentru un magazin online, cu plată unică.
+- [Aplicații CRM pentru IMM-uri](https://webidentity.ro/servicii/dezvoltare-aplicatii-crm-imm/): 100 €/lună. WEB IDENTITY dezvoltă aplicații CRM personalizate pentru întreprinderi mici și mijlocii, pornind de la modul în care funcționează afacerea ta. Abonamentul este de 100 €/lună, indiferent de complexitatea stabilită inițial. Include găzduire în UE, actualizări și mentenanță în programul de lucru. Serviciul este disponibil în Craiova și în toată România.
+- [Promovare Google Ads](https://webidentity.ro/servicii/promovare-google-ads/): de la 290 €/lună. WEB IDENTITY oferă servicii de promovare Google Ads pentru firme care vor să atragă clienți prin publicitate în Google. Serviciul include configurarea contului, cu plată unică de 290 €, și administrarea campaniilor la 290 €/lună. Bugetul reclamelor se achită separat, direct către Google. Lucrăm din Craiova cu firme din toată România.
+- [Promovare Facebook & Instagram Ads](https://webidentity.ro/servicii/promovare-facebook-instagram-ads/): de la 290 €/lună. WEB IDENTITY oferă servicii de promovare Facebook și Instagram Ads pentru firme care vor să ajungă la publicul potrivit prin reclame plătite. Configurarea contului costă 240 €, o singură dată, iar administrarea campaniilor este 290 €/lună. Bugetul reclamelor se plătește separat, direct către Meta. Lucrăm din Craiova cu firme din toată România.
+- [Optimizare SEO + GEO](https://webidentity.ro/servicii/optimizare-seo-geo/): de la 290 €/lună. WEB IDENTITY oferă servicii de optimizare SEO și GEO pentru firme care vor să își îmbunătățească vizibilitatea în Google și în răspunsurile motoarelor AI. Serviciile includ audit SEO și viteză de la 290 €, SEO local de la 290 €/lună și optimizare pentru magazine online. Lucrăm din Craiova cu firme din toată România.
+- [Landing page & redesign](https://webidentity.ro/servicii/landing-page-redesign-site/): de la 390 €. Serviciul de landing page și redesign website se adresează firmelor care vor să prezinte o ofertă clar sau să modernizeze un site existent. Include structură, design responsive și implementare adaptată obiectivelor afacerii. Prețurile pornesc de la 390 €. WEB IDENTITY lucrează din Craiova cu firme din toată România.
+- [Administrare social media](https://webidentity.ro/servicii/administrare-social-media/): de la 490 €/lună. WEB IDENTITY oferă servicii de administrare Social Media pentru companii, antreprenori și branduri personale. Serviciul urmărește construirea unei prezențe online coerente prin planificarea comunicării și publicarea conținutului adaptat platformelor sociale. Colaborarea este disponibilă în Craiova și în toată România.
+- [Mentenanță & găzduire](https://webidentity.ro/servicii/mentenanta-gazduire-site/): de la 100 €/lună. WEB IDENTITY oferă găzduire web și domeniu de la 99 €/an, mentenanță website de la 100 €/lună și mentenanță magazin online de la 150 €/lună. Serviciile includ administrare tehnică, actualizări și întreținere, în funcție de pachet. Lucrăm din Craiova cu firme din toată România.
+
+## Articole
+- [Cum să îți faci singur un website de prezentare](https://webidentity.ro/articole/cum-sa-iti-faci-singur-website-prezentare/): Poți construi singur un website de prezentare alegând un domeniu, o găzduire și o platformă potrivită, apoi organizând paginile, textele, imaginile și formularele. Înainte de publicare, verifică afișarea pe mobil, viteza, securitatea, indexarea Google și funcționarea tuturor linkurilor.
+- [Cum să îți creezi singur un magazin online](https://webidentity.ro/articole/creare-magazin-online-pe-cont-propriu/): Poți crea singur un magazin online folosind o platformă precum WooCommerce sau un constructor eCommerce. Ai nevoie de domeniu, găzduire, catalog de produse, metode de plată, livrare și pagini juridice. Urmează configurarea, optimizarea SEO și testarea comenzilor înainte de lansare.
+
+## Pagini
+- [Despre noi](https://webidentity.ro/despre-noi/)
+- [Studii de caz](https://webidentity.ro/studii-de-caz/)
+- [Contact / Configurator proiect](https://webidentity.ro/contact/)
+
+## Optional
+- [Conținut complet](https://webidentity.ro/llms-full.txt)

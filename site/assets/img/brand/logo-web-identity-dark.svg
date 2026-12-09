@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120" fill="none">
+  <defs>
+    <linearGradient id="leftHemi" x1="16" y1="18" x2="58" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#6C2BD9"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="goldWave" x1="22" y1="36" x2="54" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D796"/>
+      <stop offset="100%" stop-color="#D4A44C"/>
+    </linearGradient>
+    <linearGradient id="rightHemi" x1="62" y1="18" x2="104" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="55%" stop-color="#00B8D9"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Symbol Group -->
+  <g filter="url(#glow)">
+    <!-- Left Hemisphere (Creative / Strategy) -->
+    <path d="M56 20 C42 20, 34 27, 32 35 C23 36, 18 44, 20 53 C15 58, 15 68, 21 74 C19 84, 26 93, 35 93 C39 98, 47 101, 56 101 Z"
+          stroke="url(#leftHemi)" stroke-width="4.2" stroke-linejoin="round" fill="none"/>
+    <!-- Creative Organic Waves inside Left Hemisphere -->
+    <path d="M56 36 C45 36, 40 43, 44 50 C48 56, 36 60, 32 54" stroke="url(#leftHemi)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M26 67 C34 65, 42 70, 48 66 C52 63, 54 63, 56 63" stroke="url(#goldWave)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M56 80 C46 80, 42 75, 36 81 C32 85, 29 84, 27 81" stroke="url(#leftHemi)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+    <!-- Right Hemisphere (Development / Code / Data) -->
+    <path d="M64 20 C78 20, 86 27, 88 35 C97 36, 102 44, 100 53 C105 58, 105 68, 99 74 C101 84, 94 93, 85 93 C81 98, 73 101, 64 101 Z"
+          stroke="url(#rightHemi)" stroke-width="4.2" stroke-linejoin="round" fill="none"/>
+    <!-- Circuit Traces & Nodes inside Right Hemisphere -->
+    <path d="M64 38 H74 L81 31" stroke="url(#rightHemi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="83" cy="29" r="3" fill="#00F0FF"/>
+
+    <path d="M64 52 H84 L91 46" stroke="url(#rightHemi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="93" cy="44" r="3" fill="#00F0FF"/>
+
+    <path d="M64 66 H88" stroke="url(#rightHemi)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <circle cx="91" cy="66" r="3" fill="#00F0FF"/>
+
+    <path d="M64 80 H76 L83 87" stroke="url(#rightHemi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="85" cy="89" r="3" fill="#00F0FF"/>
+  </g>
+
+  <!-- Typography: WEB IDENTITY -->
+  <text x="132" y="75" fill="#FFFFFF" font-family="'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="44" letter-spacing="4.5">WEB IDENTITY</text>
+</svg>

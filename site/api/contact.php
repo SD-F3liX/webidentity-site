@@ -1,0 +1,198 @@
+<?php
+/**
+ * WebIdentity.ro — backend configurator de proiect (PHP 8.2+)
+ * Validare + sanitizare, honeypot, capcană de timp, limitare de rată, răspuns JSON.
+ * Trimite cererea către office@webidentity.ro prin mail() (cPanel).
+ */
+declare(strict_types=1);
+
+const MAIL_TO      = 'office@webidentity.ro';
+const MAIL_FROM    = 'no-reply@webidentity.ro';   // trebuie să existe pe domeniu (SPF/DKIM)
+const ALLOWED_HOSTS = ['webidentity.ro', 'www.webidentity.ro', 'localhost', '127.0.0.1'];
+const RATE_LIMIT   = 5;      // cereri
+const RATE_WINDOW  = 600;    // secunde
+const MIN_FILL_MS  = 3000;   // completare mai rapidă de 3s = bot
+
+const ALLOWED = [
+    'servicii' => ['branding', 'website', 'crm', 'google-ads', 'meta-ads', 'seo', 'landing', 'social', 'mentenanta'],
+    'industrie' => ['medicina', 'ecommerce', 'servicii', 'blog', 'imm', 'altul'],
+    'buget'     => ['sub-1500', '1500-5000', '5000-15000', 'peste-15000'],
+    'termen'    => ['urgent', '1-3-luni', 'flexibil'],
+];
+
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
+
+function respond(int $code, array $data): never
+{
+    http_response_code($code);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+// Funcții UTF-8 care merg și fără extensia mbstring (nu e activă pe orice hosting)
+function u_len(string $v): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($v, 'UTF-8') : (int) preg_match_all('/./us', $v);
+}
+
+function u_cut(string $v, int $max): string
+{
+    if (function_exists('mb_substr')) {
+        return mb_substr($v, 0, $max, 'UTF-8');
+    }
+    preg_match('/^.{0,' . $max . '}/us', $v, $m);
+    return $m[0] ?? '';
+}
+
+function clean(mixed $v, int $max = 500): string
+{
+    if (!is_string($v)) {
+        return '';
+    }
+    $v = strip_tags($v);
+    $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
+    return trim(u_cut($v, $max));
+}
+
+function oneLine(string $v): string
+{
+    return trim(str_replace(["\r", "\n", '%0a', '%0d'], ' ', $v)); // anti header-injection
+}
+
+// 1. Doar POST
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    respond(405, ['ok' => false, 'message' => 'Metodă nepermisă.']);
+}
+
+// 2. Origine (dacă browserul o trimite)
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '') {
+    $host = (string) parse_url($origin, PHP_URL_HOST);
+    if (!in_array($host, ALLOWED_HOSTS, true) && !str_ends_with($host, '.test')) {
+        respond(403, ['ok' => false, 'message' => 'Origine nepermisă.']);
+    }
+}
+
+// 3. Honeypot + capcană de timp: boții primesc „succes” fără ca mesajul să fie trimis
+$success = ['ok' => true, 'message' => 'Mulțumim! Am primit cererea și revenim în cel mult o zi lucrătoare.'];
+if (clean($_POST['website_url'] ?? '') !== '') {
+    respond(200, $success);
+}
+$ts = (int) ($_POST['form_ts'] ?? 0);
+if ($ts > 0 && (int) (microtime(true) * 1000) - $ts < MIN_FILL_MS) {
+    respond(200, $success);
+}
+
+// 4. Limitare de rată per IP (fișier temporar, fără bază de date)
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'necunoscut';
+$rateFile = sys_get_temp_dir() . '/wi_rate_' . hash('sha256', $ip . __FILE__);
+$now = time();
+$hits = [];
+if (is_file($rateFile)) {
+    $hits = array_filter(
+        (array) json_decode((string) file_get_contents($rateFile), true),
+        static fn($t) => is_int($t) && $t > $now - RATE_WINDOW
+    );
+}
+// …și per sesiune (cookie), ca a doua barieră
+session_name('wi_form');
+session_start(['cookie_httponly' => true, 'cookie_secure' => !empty($_SERVER['HTTPS']), 'cookie_samesite' => 'Strict']);
+$sessionHits = array_filter((array) ($_SESSION['hits'] ?? []), static fn($t) => is_int($t) && $t > $now - RATE_WINDOW);
+
+if (count($hits) >= RATE_LIMIT || count($sessionHits) >= RATE_LIMIT) {
+    respond(429, ['ok' => false, 'message' => 'Prea multe cereri. Te rugăm să încerci din nou în câteva minute.']);
+}
+
+// 5. Validare
+$errors = [];
+
+$services = array_values(array_unique(array_filter(
+    array_map(static fn($v) => clean($v, 30), (array) ($_POST['servicii'] ?? [])),
+    static fn($v) => in_array($v, ALLOWED['servicii'], true)
+)));
+if ($services === []) {
+    $errors['servicii'] = 'Alege cel puțin un serviciu.';
+}
+
+$pick = static function (string $key) use (&$errors): string {
+    $v = clean($_POST[$key] ?? '', 30);
+    if (!in_array($v, ALLOWED[$key], true)) {
+        $errors[$key] = 'Valoare invalidă.';
+        return '';
+    }
+    return $v;
+};
+$industry = $pick('industrie');
+$budget   = $pick('buget');
+$timeline = $pick('termen');
+
+$name = oneLine(clean($_POST['nume'] ?? '', 100));
+if (u_len($name) < 2) {
+    $errors['nume'] = 'Completează numele.';
+}
+
+$email = oneLine(clean($_POST['email'] ?? '', 150));
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors['email'] = 'Adresa de email nu este validă.';
+}
+
+$phone = oneLine(clean($_POST['telefon'] ?? '', 30));
+if ($phone !== '' && !preg_match('/^[0-9 +().-]{6,30}$/', $phone)) {
+    $errors['telefon'] = 'Numărul de telefon nu este valid.';
+}
+
+$company = oneLine(clean($_POST['companie'] ?? '', 150));
+$message = clean($_POST['mesaj'] ?? '', 3000);
+
+if (($_POST['acord'] ?? '') !== 'da') {
+    $errors['acord'] = 'Este necesar acordul pentru prelucrarea datelor.';
+}
+
+if ($errors !== []) {
+    respond(422, ['ok' => false, 'message' => 'Verifică câmpurile marcate.', 'errors' => $errors]);
+}
+
+// 6. Compunere și trimitere email
+$body = implode("\n", [
+    'Cerere nouă din configuratorul webidentity.ro',
+    str_repeat('-', 48),
+    'Nume:       ' . $name,
+    'Email:      ' . $email,
+    'Telefon:    ' . ($phone ?: '—'),
+    'Companie:   ' . ($company ?: '—'),
+    'Servicii:   ' . implode(', ', $services),
+    'Industrie:  ' . $industry,
+    'Buget:      ' . $budget,
+    'Termen:     ' . $timeline,
+    str_repeat('-', 48),
+    'Mesaj:',
+    $message ?: '—',
+    str_repeat('-', 48),
+    'Trimis: ' . date('Y-m-d H:i:s') . ' | IP: ' . $ip,
+]);
+
+$subject = '=?UTF-8?B?' . base64_encode('Cerere proiect: ' . $name . ' (' . implode(', ', $services) . ')') . '?=';
+$headers = implode("\r\n", [
+    'From: WebIdentity.ro <' . MAIL_FROM . '>',
+    'Reply-To: ' . $email,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: 8bit',
+    'X-Mailer: WebIdentity-Configurator',
+]);
+
+$sent = @mail(MAIL_TO, $subject, $body, $headers, '-f' . MAIL_FROM);
+
+$hits[] = $now;
+@file_put_contents($rateFile, json_encode(array_values($hits)), LOCK_EX);
+$sessionHits[] = $now;
+$_SESSION['hits'] = array_values($sessionHits);
+
+if (!$sent) {
+    respond(500, ['ok' => false, 'message' => 'Cererea nu a putut fi trimisă acum. Scrie-ne direct la ' . MAIL_TO . '.']);
+}
+
+respond(200, $success);

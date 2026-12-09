@@ -1,0 +1,1 @@
+var e=[...document.querySelectorAll(`.toc a[href^="#"]`)],t=new IntersectionObserver(t=>t.forEach(t=>{t.isIntersecting&&e.forEach(e=>e.classList.toggle(`is-active`,decodeURIComponent(e.hash.slice(1))===t.target.id))}),{rootMargin:`-15% 0px -75% 0px`});e.forEach(e=>{let n=document.getElementById(decodeURIComponent(e.hash.slice(1)));n&&t.observe(n)});
