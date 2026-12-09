@@ -6,7 +6,7 @@
  *   DEASUPRA folderului public_html (pe cPanel: /home/UTILIZATOR/webidentity-config.php).
  * - Google este întrebat cel mult o dată la 24 de ore; între timp se servește copia salvată
  *   în /home/UTILIZATOR/webidentity-cache/recenzii.json (tot în afara site-ului public).
- * - Dacă Google nu răspunde, se servește ultima copie bună. Fără cheie și fără copie: 503,
+ * - Dacă Google nu răspunde, se servește ultima copie bună. Fără cheie și fără copie: 200 cu ok=false,
  *   iar secțiunea de recenzii rămâne ascunsă pe site.
  * PHP 8.2+, extensia curl (sau allow_url_fopen).
  */
@@ -173,4 +173,5 @@ if ($key !== '' && !$recentFail) {
 if ($cache) {
     respond(200, publicData($cache), 600);
 }
-respond(503, ['ok' => false, 'error' => $key === '' ? 'not-configured' : 'unavailable'], 300);
+// 200 (nu 503): lipsa recenziilor nu e o eroare a paginii și nu trebuie să apară ca eroare în consola browserului
+respond(200, ['ok' => false, 'error' => $key === '' ? 'not-configured' : 'unavailable'], 300);
