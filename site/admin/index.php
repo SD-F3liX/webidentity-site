@@ -64,7 +64,7 @@ function flash(?string $msg = null): ?string
 
 const LABELS = [
     'branding' => 'Branding', 'website' => 'Website / magazin', 'crm' => 'CRM', 'google-ads' => 'Google Ads', 'meta-ads' => 'Meta Ads',
-    'seo' => 'SEO + GEO', 'landing' => 'Landing page', 'social' => 'Social media', 'mentenanta' => 'Mentenanță',
+    'seo' => 'SEO + GEO', 'landing' => 'Landing page', 'social' => 'Social media', 'mentenanta' => 'Mentenanță', 'whatsapp' => 'WhatsApp (contact rapid)',
     'medicina' => 'Medicină', 'ecommerce' => 'eCommerce', 'servicii' => 'Prestări servicii', 'blog' => 'Blog / brand personal', 'imm' => 'IMM', 'altul' => 'Altul',
     'sub-1500' => 'sub 1.500 €', '1500-5000' => '1.500 – 5.000 €', '5000-15000' => '5.000 – 15.000 €', 'peste-15000' => 'peste 15.000 €',
     'urgent' => 'Urgent', '1-3-luni' => '1–3 luni', 'flexibil' => 'Flexibil',
@@ -213,9 +213,9 @@ if ($v === 'export') {
     header('Content-Disposition: attachment; filename="cereri-webidentity-' . wi_today() . '.csv"');
     $o = fopen('php://output', 'w');
     fwrite($o, "\xEF\xBB\xBF"); // ca Excel să afișeze corect diacriticele
-    fputcsv($o, ['ID', 'Data', 'Nume', 'Email', 'Telefon', 'Firmă', 'Servicii', 'Domeniu', 'Buget', 'Termen', 'Mesaj', 'Status', 'Notă'], ';');
+    fputcsv($o, ['ID', 'Data', 'Nume', 'Email', 'Telefon', 'Firmă', 'Județ', 'Servicii', 'Domeniu', 'Buget', 'Termen', 'Mesaj', 'Status', 'Notă'], ';');
     foreach ($pdo->query('SELECT * FROM leads ORDER BY id DESC') as $r) {
-        $row = [$r['id'], $r['created_at'], $r['name'], $r['email'], $r['phone'], $r['company'], label($r['services']), label($r['industry']), label($r['budget']), label($r['timeline']), $r['message'], STATUSES[$r['status']] ?? $r['status'], $r['note']];
+        $row = [$r['id'], $r['created_at'], $r['name'], $r['email'], $r['phone'], $r['company'], $r['county'] ?? '', label($r['services']), label($r['industry']), label($r['budget']), label($r['timeline']), $r['message'], STATUSES[$r['status']] ?? $r['status'], $r['note']];
         // protecție la deschiderea în Excel: textele care încep cu = + - @ nu devin formule
         fputcsv($o, array_map(static fn($x) => preg_match('/^[=+\-@]/', (string) $x) ? "'" . $x : $x, $row), ';');
     }
@@ -237,9 +237,10 @@ if ($v === 'cerere') {
     $tel = preg_replace('/[^0-9+]/', '', $r['phone']);
     $rows = [
         'Primită' => h(fmt_date($r['created_at'])) . ($r['emailed'] ? '' : ' <span class="tag warn">emailul nu a plecat</span>'),
-        'Email' => '<a href="mailto:' . h($r['email']) . '">' . h($r['email']) . '</a>',
+        'Email' => $r['email'] !== '' ? '<a href="mailto:' . h($r['email']) . '">' . h($r['email']) . '</a>' : '—',
         'Telefon' => $r['phone'] !== '' ? '<a href="tel:' . h($tel) . '">' . h($r['phone']) . '</a> · <a href="https://wa.me/' . h(ltrim($tel, '+')) . '" target="_blank" rel="noopener">WhatsApp</a>' : '—',
         'Firmă' => h($r['company'] ?: '—'),
+        'Județ' => h(($r['county'] ?? '') ?: '—'),
         'Servicii' => h(label($r['services'])),
         'Domeniu' => h(label($r['industry'])),
         'Buget' => h(label($r['budget'])),
@@ -278,7 +279,7 @@ if ($v === 'cereri') {
         $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR company LIKE ? OR message LIKE ?)';
         array_push($args, ...array_fill(0, 5, '%' . $q . '%'));
     }
-    $st = $pdo->prepare('SELECT id, created_at, name, email, phone, company, services, budget, status, emailed FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY id DESC LIMIT 500');
+    $st = $pdo->prepare('SELECT id, created_at, name, email, phone, company, county, services, budget, status, emailed FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY id DESC LIMIT 500');
     $st->execute($args);
     $list = $st->fetchAll();
     $counts = $pdo->query('SELECT status, COUNT(*) c FROM leads GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -289,7 +290,7 @@ if ($v === 'cereri') {
     $rows = '';
     foreach ($list as $r) {
         $rows .= '<tr><td data-l="Data">' . h(fmt_date($r['created_at'])) . '</td><td data-l="Nume"><a href="' . url(['v' => 'cerere', 'id' => $r['id']]) . '"><strong>' . h($r['name']) . '</strong></a>' . ($r['company'] ? '<br><small>' . h($r['company']) . '</small>' : '') . '</td>'
-            . '<td data-l="Contact">' . h($r['email']) . ($r['phone'] ? '<br><small>' . h($r['phone']) . '</small>' : '') . '</td><td data-l="Servicii">' . h(label($r['services'])) . '</td>'
+            . '<td data-l="Contact">' . h($r['email'] !== '' ? $r['email'] : ($r['county'] ? 'Județ: ' . $r['county'] : '—')) . ($r['phone'] ? '<br><small>' . h($r['phone']) . '</small>' : '') . '</td><td data-l="Servicii">' . h(label($r['services'])) . '</td>'
             . '<td data-l="Buget">' . h(label($r['budget'])) . '</td><td data-l="Status"><span class="tag s-' . h($r['status']) . '">' . h(STATUSES[$r['status']] ?? $r['status']) . '</span>' . ($r['emailed'] ? '' : ' <span class="tag warn" title="Emailul nu a plecat">!</span>') . '</td></tr>';
     }
     page('Cereri', '<div class="head"><h1>Cereri din formular</h1><a class="btn btn-ghost" href="' . url(['v' => 'export']) . '">Descarcă Excel (CSV)</a></div>'

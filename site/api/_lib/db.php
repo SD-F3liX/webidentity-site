@@ -84,6 +84,11 @@ function wi_migrate(PDO $pdo): void
 
         CREATE TABLE IF NOT EXISTS login_attempts (ip_hash TEXT NOT NULL, ts INTEGER NOT NULL);
     SQL);
+    // coloane adăugate ulterior (bazele de date existente primesc coloana automat)
+    $cols = array_column($pdo->query('PRAGMA table_info(leads)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+    if (!in_array('county', $cols, true)) {
+        $pdo->exec("ALTER TABLE leads ADD COLUMN county TEXT NOT NULL DEFAULT ''");
+    }
 }
 
 /**
