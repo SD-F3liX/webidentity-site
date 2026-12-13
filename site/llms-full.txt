@@ -269,6 +269,125 @@ WEB IDENTITY oferă servicii de găzduire, domeniu și mentenanță pentru websi
 
 ## Articole
 
+### Agenți AI de cumpărături: pregătește-ți magazinul
+URL: https://webidentity.ro/articole/magazin-online-pregatit-pentru-agenti-ai-de-cumparaturi/
+
+**TL;DR:** Agenții AI de cumpărături caută, compară și recomandă produse citind datele magazinelor online, nu designul lor. Ca să fii recomandat, ai nevoie de fișe de produs complete, date structurate de tip Product, feed-uri curate, prețuri și stoc sincronizate și recenzii reale, pași pe care îi poți face în aproximativ 30 de zile.
+
+Tot mai mulți cumpărători nu mai caută singuri printre zeci de tab-uri, ci îi cer unui asistent AI: „găsește-mi o cafetieră bună sub 500 de lei, cu livrare până vineri”. Problema este că un agent AI nu „vede” magazinul tău ca un om: nu se lasă impresionat de un banner frumos, ci citește date. Dacă fișele tale de produs sunt incomplete sau prețurile nu se potrivesc, produsul tău pur și simplu nu intră în lista de recomandări. Vestea bună: majoritatea pașilor de pregătire sunt simpli și îi poți face chiar în următoarea lună.
+
+## Ce sunt agenții AI de cumpărături și cum aleg produsele
+
+**Agenții AI de cumpărături** sunt asistenți bazați pe inteligență artificială care caută, compară și, tot mai des, cumpără produse în numele unui om. Îi întâlnești în chatboți populari, în motoarele de căutare cu funcții AI și în aplicațiile marilor platforme de comerț.
+
+Spre deosebire de un cumpărător obișnuit, agentul nu răsfoiește. El adună informații din mai multe surse și le compară rapid, apoi îi prezintă omului câteva variante, cu argumente.
+
+### Ce informații folosește un agent AI
+
+Ca să decidă ce recomandă, un agent se bazează în general pe:
+
+- **datele structurate** din pagina de produs (nume, preț, monedă, stoc, brand, cod de produs);
+- **feed-urile de produse** trimise către platforme precum Google Merchant Center;
+- **textul fișei de produs**: descriere, specificații, dimensiuni, compatibilități;
+- **recenziile și notele** clienților;
+- **politicile magazinului**: livrare, retur, garanție.
+
+### De ce contează diferența față de un om
+
+Un om poate trece cu vederea o descriere scurtă dacă poza e convingătoare. Un agent AI, nu. Dacă cumpărătorul cere „pantofi impermeabili, mărimea 42, în stoc” și pagina ta nu spune clar că sunt impermeabili sau că mărimea 42 e disponibilă, agentul trece la următorul magazin. **Claritatea datelor devine avantaj competitiv.**
+
+## Ce trebuie să aibă magazinul tău ca să fie recomandat
+
+### Fișe de produs complete
+
+Fișa de produs este „CV-ul” produsului tău în fața agentului. Verifică dacă fiecare produs are:
+
+- un **titlu descriptiv** (brand, model, caracteristica principală, variantă), nu doar un nume de cod;
+- o **descriere originală**, nu copiată de la producător, care răspunde la întrebările reale ale clienților;
+- **specificații tehnice** într-un tabel sau într-o listă: dimensiuni, material, greutate, compatibilitate;
+- **variante clare** (mărimi, culori) cu stoc separat pentru fiecare;
+- **imagini de calitate**, cu text alternativ care descrie produsul.
+
+Gândește-te la întrebările pe care le primești des pe telefon sau pe email. Fiecare răspuns care lipsește din fișă e o ocazie pierdută.
+
+### Date structurate (schema Product)
+
+**Datele structurate** sunt un cod invizibil pentru vizitatori, care le spune motoarelor de căutare și agenților, într-un limbaj standard, ce conține pagina. Pentru magazine, cel mai important este tipul `Product` din vocabularul schema.org, completat cu:
+
+- `Offer`: preț, monedă, disponibilitate, stare (nou sau resigilat);
+- `AggregateRating` și `Review`: nota medie și recenziile;
+- coduri unice precum **GTIN/EAN** sau codul producătorului (MPN);
+- informații despre livrare și politica de retur.
+
+Majoritatea platformelor moderne generează o parte din aceste date automat, dar adesea incomplet. Merită verificat cu un instrument gratuit, precum testul de rezultate îmbogățite de la Google.
+
+### Prețuri și stoc corecte, mereu
+
+Nimic nu strică încrederea mai repede decât un preț diferit între pagină, feed și coș. Agenții AI compară sursele, iar neconcordanțele pot duce la excluderea produsului din recomandări sau chiar la respingerea lui din platformele de cumpărături.
+
+- sincronizează **stocul** în timp real sau măcar de câteva ori pe zi;
+- actualizează **prețurile promoționale** în același timp pe site și în feed;
+- afișează clar **costul de livrare** și termenul estimat.
+
+### Feed-uri de produse curate
+
+Un **feed de produse** este un fișier (de obicei XML sau CSV) care conține toate produsele tale, cu datele esențiale, și pe care îl trimiți către platforme precum Google Merchant Center sau comparatoare de prețuri. Pentru agenții AI, feed-ul este adesea sursa principală de adevăr.
+
+| Element din feed | Varianta slabă | Varianta bună |
+|---|---|---|
+| Titlu | „Cafetieră X200” | „Cafetieră espresso Marca X200, 15 bar, 1,2 l, inox” |
+| Descriere | Un rând copiat de la producător | 3-5 fraze originale despre utilizare și avantaje |
+| Cod produs | Lipsă | GTIN/EAN completat |
+| Disponibilitate | Actualizată săptămânal | Sincronizată automat cu stocul |
+| Categorie | Generală („Electrocasnice”) | Precisă („Espressoare manuale”) |
+
+### Recenzii reale și politici clare
+
+Recenziile ajută agentul să răspundă la întrebări de tipul „este produsul ăsta de încredere?”. Cere **recenzii după fiecare comandă**, printr-un email automat, și răspunde la cele negative. În plus, scrie **politicile de livrare, retur și garanție** pe pagini dedicate, ușor de găsit și formulate simplu.
+
+## Pași concreți pentru următoarele 30 de zile
+
+Nu trebuie să refaci magazinul de la zero. Împarte munca pe săptămâni și începe cu produsele care îți aduc cele mai multe vânzări.
+
+### Săptămâna 1: inventarul
+
+Fă o listă cu primele 20-50 de produse după vânzări. Verifică pentru fiecare titlul, descrierea, specificațiile, imaginile și codul EAN. Notează ce lipsește.
+
+### Săptămâna 2: fișele de produs
+
+Rescrie titlurile și descrierile pentru produsele din listă. Adaugă specificațiile lipsă și răspunsurile la întrebările frecvente ale clienților.
+
+### Săptămâna 3: datele tehnice
+
+Verifică datele structurate pe câteva pagini de produs și corectează ce lipsește. Curăță feed-ul de produse și asigură-te că prețurile și stocul se sincronizează automat.
+
+### Săptămâna 4: încrederea
+
+Pornește emailul automat de cerere a recenziilor, actualizează paginile de livrare și retur și testează: întreabă un asistent AI despre produsele tale și vezi ce răspunde.
+
+## Pașii, pe scurt
+
+1. **Alege produsele prioritare** — Începe cu produsele care aduc cele mai multe vânzări.
+2. **Completează fișele de produs** — Scrie titluri descriptive, descrieri originale și specificații clare.
+3. **Adaugă date structurate** — Folosește schema Product cu preț, stoc, coduri și recenzii.
+4. **Curăță feed-ul de produse** — Pune titluri bune, categorii precise și coduri EAN.
+5. **Sincronizează prețul și stocul** — Păstrează aceleași date pe site, în feed și în coș.
+6. **Strânge recenzii reale** — Cere-le automat după fiecare comandă.
+7. **Testează rezultatul** — Întreabă un asistent AI despre produsele tale și ajustează ce lipsește.
+
+## Concluzie
+
+Agenții AI de cumpărături nu înlocuiesc magazinul tău, ci schimbă felul în care clienții ajung la el. Câștigă magazinele care oferă **date complete, corecte și ușor de citit**: fișe de produs detaliate, date structurate, feed-uri curate, prețuri sincronizate și recenzii reale. Toate acestea îți ajută și vânzările de azi, nu doar pe cele de mâine.
+
+Dacă vrei un magazin construit de la început pentru căutarea clasică și pentru cea cu AI, echipa WebIdentity te poate ajuta prin serviciul de [creare website și magazine online](/servicii/creare-website-magazine-online/) sau prin [optimizare SEO și GEO](/servicii/optimizare-seo-geo/). Un magazin online pornește de la 1.590 €, iar dacă vrei o ofertă pentru proiectul tău, [scrie-ne](/contact/) și discutăm despre magazinul tău.
+
+**Întrebări frecvente:**
+- **Ce este un agent AI de cumpărături?** Este un asistent bazat pe inteligență artificială care caută, compară și poate cumpăra produse în numele unui om. El citește datele din magazinele online și le recomandă pe cele care se potrivesc cel mai bine cererii cumpărătorului.
+- **Trebuie să îmi refac complet magazinul pentru agenții AI?** De cele mai multe ori, nu. Primul pas este să completezi fișele de produs, datele structurate și feed-ul de produse. Refacerea completă are sens doar dacă platforma actuală nu permite aceste lucruri sau este depășită.
+- **Ce sunt datele structurate și de ce contează?** Sunt un cod invizibil pentru vizitatori, care descrie într-un format standard produsul, prețul, stocul și recenziile. Agenții AI și motoarele de căutare le citesc mult mai ușor decât textul obișnuit, așa că produsele cu date structurate corecte au șanse mai mari să fie recomandate.
+- **Contează recenziile pentru agenții AI?** Da. Recenziile și nota medie îi ajută pe agenți să aprecieze dacă un produs și un magazin sunt de încredere. Cere recenzii după fiecare comandă și răspunde la cele negative, pentru că și răspunsurile tale transmit seriozitate.
+- **Cum verific dacă magazinul meu apare în răspunsurile AI?** Cel mai simplu test este să întrebi câțiva asistenți AI populari despre produse din categoria ta, așa cum ar face un client. Pentru partea tehnică, poți verifica datele structurate cu instrumentele gratuite oferite de Google.
+
 ### Cum să îți faci singur un website de prezentare
 URL: https://webidentity.ro/articole/cum-sa-iti-faci-singur-website-prezentare/
 
