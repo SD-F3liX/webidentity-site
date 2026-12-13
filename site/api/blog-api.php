@@ -1,6 +1,6 @@
 <?php
 /**
- * WebIdentity.ro — emailurile blogului. Chemat doar de agenți (de pe laptop) și de GitHub, cu parola comună.
+ * WebIdentity.ro — emailurile blogului (fost blog-aprobare.php; nume nou ca să nu rămână o copie veche în cache-ul serverului). Chemat doar de agenți (de pe laptop) și de GitHub, cu parola comună.
  *   POST {"actiune":"propuneri","cheie":"...","target":"AAAA-LL-ZZ","propuneri":[5 x {titlu,keyword,slug,categorie,motiv,brief}]}
  *                                                                      → email cu cele 5 subiecte; răspunsul = numărul ales
  *   POST {"actiune":"alegere","cheie":"..."}                           → {"status":"asteapta|ales|altele","alegere":N}
@@ -8,7 +8,7 @@
  *   POST {"actiune":"comenzi"} / {"actiune":"comanda-preluata","id":N} → comenzile „Articol nou” primite pe email
  *   POST {"actiune":"anunta","slug":"...","cheie":"...","titlu":"..."} → email cu linkul de previzualizare (o singură dată pe cheie)
  *   POST {"actiune":"publicat","slug":"..."}                           → email de confirmare că articolul e public
- * Autorizare: antetul „Authorization: Bearer <blog_secret>”. Detalii în _lib/blog.php.
+ * Autorizare: câmpul "secret" din JSON (sau antetele X-Blog-Secret / Authorization: Bearer) = blog_secret. Detalii în _lib/blog.php.
  */
 declare(strict_types=1);
 require __DIR__ . '/_lib/blog.php';
@@ -28,16 +28,19 @@ function out(int $code, array $data): never
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     out(405, ['ok' => false]);
 }
+$in = json_decode((string) file_get_contents('php://input', false, null, 0, 60000), true);
+$in = is_array($in) ? $in : [];
 $secret = blog_cfg('blog_secret');
-// Unele servere cPanel nu transmit antetul Authorization către PHP, așa că parola vine și în X-Blog-Secret.
+// Parola comună poate veni în corpul mesajului („secret”), în X-Blog-Secret sau în Authorization: Bearer
+// (unele servere cPanel nu transmit antetele Authorization / personalizate către PHP; corpul ajunge mereu).
 $auth = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
-$given = (string) ($_SERVER['HTTP_X_BLOG_SECRET'] ?? (str_starts_with($auth, 'Bearer ') ? substr($auth, 7) : ''));
+$given = (string) ($in['secret'] ?? $_SERVER['HTTP_X_BLOG_SECRET'] ?? (str_starts_with($auth, 'Bearer ') ? substr($auth, 7) : ''));
 if (strlen($secret) < 32 || !hash_equals($secret, $given)) {
     usleep(300000);
-    out(403, ['ok' => false]);
+    // motivul ajută la depanare și nu dezvăluie nimic din parolă
+    out(403, ['ok' => false, 'motiv' => strlen($secret) < 32 ? 'serverul nu are blog_secret' : ($given === '' ? 'parola nu a ajuns la server' : 'parola diferă')]);
 }
 
-$in = json_decode((string) file_get_contents('php://input', false, null, 0, 60000), true);
 $actiune = (string) ($in['actiune'] ?? '');
 
 // --- Comenzile de articol trimise de Felix pe email (citite de laptop) ---------------------------

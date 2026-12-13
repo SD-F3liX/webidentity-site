@@ -5,15 +5,15 @@
  * Drumul unui articol:
  *  -. Opțional, Felix comandă un articol pe email: subiect „Articol nou: <subiect>” trimis la adresa de răspuns.
  *     Comanda se salvează (blog_comenzi); laptopul o preia (actiune=comenzi / comanda-preluata) și pornește agenții.
- *  0. Cercetătorul trimite (prin /api/blog-aprobare.php, actiune=propuneri) 5 subiecte propuse. Serverul le trimite pe email;
+ *  0. Cercetătorul trimite (prin /api/blog-api.php, actiune=propuneri) 5 subiecte propuse. Serverul le trimite pe email;
  *     răspunsul cu numărul ales (1-5) ajunge tot la _lib/aprobare-email.php și se salvează. Laptopul îl citește
  *     (actiune=alegere) și abia apoi Content Writer scrie articolul.
  *  1. Agenții pun articolul în site ca ciornă (draft: true + previewKey) și îl trimit pe GitHub.
- *  2. GitHub construiește site-ul, îl publică pe server și cheamă /api/blog-aprobare.php (actiune=anunta).
+ *  2. GitHub construiește site-ul, îl publică pe server și cheamă /api/blog-api.php (actiune=anunta).
  *     Serverul trimite un email cu linkul de previzualizare privată.
  *  3. Răspunsul „Da publica” ajunge la adresa de răspuns, care îl dă scriptului _lib/aprobare-email.php.
  *     Scriptul verifică expeditorul și cheia, apoi cere GitHub-ului să facă articolul public.
- *  4. GitHub publică articolul și cheamă din nou /api/blog-aprobare.php (actiune=publicat) → email de confirmare.
+ *  4. GitHub publică articolul și cheamă din nou /api/blog-api.php (actiune=publicat) → email de confirmare.
  *
  * Setări în /home/UTILIZATOR/webidentity-config.php (în afara site-ului, nu intră în Git):
  *   'blog_secret'         => parolă lungă, aceeași ca secretul BLOG_SECRET din GitHub
