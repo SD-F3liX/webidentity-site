@@ -29,8 +29,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     out(405, ['ok' => false]);
 }
 $secret = blog_cfg('blog_secret');
+// Unele servere cPanel nu transmit antetul Authorization către PHP, așa că parola vine și în X-Blog-Secret.
 $auth = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
-if (strlen($secret) < 32 || !hash_equals('Bearer ' . $secret, $auth)) {
+$given = (string) ($_SERVER['HTTP_X_BLOG_SECRET'] ?? (str_starts_with($auth, 'Bearer ') ? substr($auth, 7) : ''));
+if (strlen($secret) < 32 || !hash_equals($secret, $given)) {
     usleep(300000);
     out(403, ['ok' => false]);
 }
