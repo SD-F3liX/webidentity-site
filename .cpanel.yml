@@ -5,3 +5,4 @@ deployment:
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R site/. $DEPLOYPATH
+    - /bin/chmod 755 $DEPLOYPATH/api/_lib/aprobare-email.php
