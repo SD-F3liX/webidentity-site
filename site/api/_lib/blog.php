@@ -65,6 +65,11 @@ function blog_db(): PDO
             updated_at TEXT NOT NULL
         );
     SQL);
+    // comenzile pe email pot fi pentru un articol („Articol nou: ...”) sau pentru o postare („Postare Facebook: ...”)
+    $cols = array_column($pdo->query('PRAGMA table_info(blog_comenzi)')->fetchAll(), 'name');
+    if (!in_array('tip', $cols, true)) {
+        $pdo->exec("ALTER TABLE blog_comenzi ADD COLUMN tip TEXT NOT NULL DEFAULT 'articol'");
+    }
     return $pdo;
 }
 

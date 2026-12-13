@@ -9,7 +9,9 @@
  *
  * Primește două feluri de răspunsuri, doar de la „blog_aprobator” și doar cu cheia [#...] în subiect:
  *  - la emailul cu 5 propuneri de subiect: primul rând = numărul ales (1-5) sau „altele”;
- *  - la emailul de aprobare a articolului: primul rând = „Da publica”.
+ *  - la emailul de aprobare a articolului: primul rând = „Da publica”;
+ *  - la emailul unei postări de Facebook: „Da posteaza”, „Nu” sau indicații de modificare (vezi facebook.php).
+ * Fără cheie în subiect, poate fi o comandă: „Articol nou: ...” sau „Postare Facebook: ...”.
  * Scriptul nu scrie nimic pe ecran și iese mereu cu 0, ca serverul să nu trimită mesaje de eroare înapoi.
  */
 declare(strict_types=1);
@@ -18,7 +20,7 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
-require __DIR__ . '/blog.php';
+require __DIR__ . '/facebook.php';
 
 ob_start();
 try {
@@ -52,6 +54,14 @@ function blog_handle_reply(string $raw): void
         return;
     }
     $cheie = $m[1];
+
+    // Răspuns la emailul unei postări de Facebook?
+    $fb = fb_get($cheie);
+    if ($fb) {
+        $text = mail_text($headers, $body);
+        fb_handle_reply($fb, first_reply_line($text), reply_text($text));
+        return;
+    }
 
     // Răspuns la emailul cu cele 5 propuneri de subiect?
     $q = blog_db()->prepare('SELECT cheie, propuneri, status FROM blog_propuneri WHERE cheie = ?');
@@ -120,7 +130,11 @@ function blog_handle_reply(string $raw): void
 function blog_handle_command(string $subject, string $text): void
 {
     $s = trim(preg_replace('/^\s*((re|fw|fwd|tr)\s*:\s*)+/iu', '', $subject));
-    if (!preg_match('/^articol(e)?(\s+(nou|noua|nouă))?\b\s*[:\-–—]?\s*(.*)$/iu', $s, $m)) {
+    $tip = 'articol';
+    if (preg_match('/^(postare|postari|postări)(\s+(pe\s+)?(facebook|fb))?\b\s*[:\-–—]?\s*(.*)$/iu', $s, $mf)) {
+        $tip = 'facebook';
+        $m = [4 => $mf[5]];
+    } elseif (!preg_match('/^articol(e)?(\s+(nou|noua|nouă))?\b\s*[:\-–—]?\s*(.*)$/iu', $s, $m)) {
         return;
     }
     $topic = trim($m[4]);
@@ -136,12 +150,26 @@ function blog_handle_command(string $subject, string $text): void
     }
     $topic = mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags($topic))), 0, 300);
     $db = blog_db();
-    $q = $db->query("SELECT COUNT(*) FROM blog_comenzi WHERE status = 'noua'");
+    $q = $db->prepare("SELECT COUNT(*) FROM blog_comenzi WHERE status = 'noua' AND tip = ?");
+    $q->execute([$tip]);
     if ((int) $q->fetchColumn() >= 5) {
         return; // protecție: prea multe comenzi neluate încă
     }
-    $db->prepare('INSERT INTO blog_comenzi (subiect, status, created_at, updated_at) VALUES (?, ?, ?, ?)')
-        ->execute([$topic, 'noua', wi_now(), wi_now()]);
+    $db->prepare('INSERT INTO blog_comenzi (subiect, status, tip, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$topic, 'noua', $tip, wi_now(), wi_now()]);
+    if ($tip === 'facebook') {
+        fb_mail('Comandă primită: postare Facebook', implode("\n", [
+            'Am primit comanda ta pentru o postare de Facebook.',
+            '',
+            'Despre: ' . ($topic !== '' ? $topic : '(liber — agentul alege)'),
+            '',
+            'Laptopul o preia în cel mult 15 minute (dacă e pornit). Primești emailul cu textul și imaginea;',
+            'după „Da posteaza” apare imediat pe pagină.',
+            '',
+            '— WebIdentity Facebook (mesaj automat)',
+        ]));
+        return;
+    }
     blog_mail('Comandă primită: articol nou', implode("\n", [
         'Am primit comanda ta pentru un articol nou.',
         '',
@@ -291,4 +319,19 @@ function first_reply_line(string $text): string
         return trim(preg_replace('/[^a-z0-9]+/', ' ', $l));
     }
     return '';
+}
+
+/** Tot ce a scris omul deasupra textului citat (pentru indicațiile de modificare). */
+function reply_text(string $text): string
+{
+    $out = [];
+    foreach (preg_split('/\R/u', $text) as $line) {
+        $t = trim($line);
+        if (str_starts_with($t, '>') || preg_match('/\b(wrote|a scris|scrie|schrieb|escribió|a écrit)\b.*:$/iu', $t)
+            || preg_match('/^-{2,}\s*(original|mesaj|forwarded)/iu', $t) || $t === '--') {
+            break;
+        }
+        $out[] = rtrim($line);
+    }
+    return trim(implode("\n", $out));
 }

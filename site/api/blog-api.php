@@ -56,11 +56,11 @@ if ($actiune === 'comenzi' || $actiune === 'comanda-preluata') {
     try {
         $db = blog_db();
         if ($actiune === 'comenzi') {
-            $rows = $db->query("SELECT id, subiect, created_at FROM blog_comenzi WHERE status = 'noua' ORDER BY id LIMIT 5")->fetchAll();
+            $rows = $db->query("SELECT id, subiect, created_at FROM blog_comenzi WHERE status = 'noua' AND tip = 'articol' ORDER BY id LIMIT 5")->fetchAll();
             out(200, ['ok' => true, 'comenzi' => array_map(fn ($r) => ['id' => (int) $r['id'], 'subiect' => $r['subiect'], 'primita' => $r['created_at']], $rows)]);
         }
         $id = (int) ($in['id'] ?? 0);
-        $q = $db->prepare("UPDATE blog_comenzi SET status = 'preluata', updated_at = ? WHERE id = ? AND status = 'noua'");
+        $q = $db->prepare("UPDATE blog_comenzi SET status = 'preluata', updated_at = ? WHERE id = ? AND status = 'noua' AND tip = 'articol'");
         $q->execute([wi_now(), $id]);
         if ($q->rowCount() === 1) {
             blog_mail('Agenții au început articolul', "Laptopul a preluat comanda ta și agenții lucrează.\nÎn câteva minute primești cele 5 propuneri de titlu.\n\n— WebIdentity Blog (mesaj automat)");
