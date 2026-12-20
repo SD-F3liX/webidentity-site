@@ -7,7 +7,8 @@
  *         "imagine":"<PNG în base64>","note":"(opțional: ce fac competitorii)","inlocuieste":"(opțional: cheia veche)"}
  *                                                                  → email către Felix cu imaginea și textul
  *   POST {"actiune":"stare","chei":["..."]}                        → starea fiecărei postări (asteapta, modificare, programata, postata ...)
- *   POST {"actiune":"expira","cheie":"..."}                        → postarea neaprobată la timp nu se mai publică
+ *   POST {"actiune":"pagina"}                                      → postările de pe pagină (ultimele 30 de zile + programate), cu „agent” true/false
+ *   POST {"actiune":"expira","cheie":"..."}                       → postarea neaprobată la timp nu se mai publică
  *   POST {"actiune":"comenzi"} / {"actiune":"comanda-preluata","id":N} → comenzile „Postare Facebook” primite pe email
  * Autorizare: câmpul "secret" din JSON = blog_secret (la fel ca blog-api.php). Detalii în _lib/facebook.php.
  */
@@ -61,6 +62,49 @@ try {
             out(200, ['ok' => false, 'eroare' => 'cheia nu este a paginii ' . blog_cfg('facebook_page_id') . ' (este a lui „' . ($data['name'] ?? '?') . '”, id ' . $data['id'] . '). Trebuie cheia PAGINII, nu a contului personal.']);
         }
         out(200, ['ok' => true, 'pagina' => (string) ($data['name'] ?? '')]);
+    }
+
+    if ($actiune === 'pagina') {
+        // ce e deja pe pagină (postat în ultimele 30 de zile + programat), ca agentul să nu dubleze postările făcute de Felix
+        if (!fb_configurat()) {
+            out(200, ['ok' => false, 'eroare' => 'Facebook nu e configurat pe server']);
+        }
+        $ale_agentului = [];
+        foreach ($db->query("SELECT text FROM fb_postari WHERE status IN ('programata','postata')")->fetchAll() as $r) {
+            $ale_agentului[] = fb_amprenta((string) $r['text']);
+        }
+        $lista = function (array $data, string $camp_timp, bool $programata) use ($ale_agentului): array {
+            $rez = [];
+            foreach ((array) ($data['data'] ?? []) as $p) {
+                $ts = strtotime((string) ($p[$camp_timp] ?? ''));
+                if (!$ts && is_numeric($p[$camp_timp] ?? null)) {
+                    $ts = (int) $p[$camp_timp];
+                }
+                $msg = (string) ($p['message'] ?? '');
+                $rez[] = [
+                    'data' => $ts ? (new DateTime('@' . $ts))->setTimezone(new DateTimeZone(FB_TZ))->format('Y-m-d H:i') : '',
+                    'programata' => $programata,
+                    'agent' => $msg !== '' && in_array(fb_amprenta($msg), $ale_agentului, true),
+                    'text' => mb_substr($msg, 0, 300),
+                    'link' => (string) ($p['permalink_url'] ?? ''),
+                ];
+            }
+            return $rez;
+        };
+        $pid = blog_cfg('facebook_page_id');
+        [$c1, $d1] = fb_graph('GET', $pid . '/published_posts', ['fields' => 'message,created_time,permalink_url', 'since' => time() - 30 * 86400, 'limit' => 50]);
+        if ($c1 !== 200) {
+            out(200, ['ok' => false, 'eroare' => fb_eroare($d1)]);
+        }
+        $postari = $lista($d1, 'created_time', false);
+        [$c2, $d2] = fb_graph('GET', $pid . '/scheduled_posts', ['fields' => 'message,scheduled_publish_time', 'limit' => 50]);
+        $avertisment = '';
+        if ($c2 === 200) {
+            $postari = array_merge($postari, $lista($d2, 'scheduled_publish_time', true));
+        } else {
+            $avertisment = 'nu am putut citi postările programate: ' . fb_eroare($d2);
+        }
+        out(200, ['ok' => true, 'postari' => $postari, 'avertisment' => $avertisment]);
     }
 
     if ($actiune === 'comenzi' || $actiune === 'comanda-preluata') {

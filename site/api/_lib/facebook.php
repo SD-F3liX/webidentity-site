@@ -106,6 +106,12 @@ function fb_graph(string $metoda, string $cale, array $campuri = []): array
     return [$code, $data];
 }
 
+/** Începutul textului, fără spații și semne, ca să recunoaștem pe pagină postările trimise de agent. */
+function fb_amprenta(string $text): string
+{
+    return mb_substr((string) preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower($text)), 0, 80);
+}
+
 function fb_eroare(array $data): string
 {
     $e = $data['error'] ?? [];
