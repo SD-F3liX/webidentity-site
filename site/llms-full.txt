@@ -269,6 +269,119 @@ WEB IDENTITY oferă servicii de găzduire, domeniu și mentenanță pentru websi
 
 ## Articole
 
+### Accesibilitate site: ce cere Legea 232/2022
+URL: https://webidentity.ro/articole/accesibilitate-site-legea-232-2022-ghid/
+
+**TL;DR:** Legea 232/2022 se aplică din 28 iunie 2025 firmelor care vând online către consumatori, prin site-uri sau aplicații; scutirea pentru microîntreprinderi din textul românesc privește explicit doar transportul urban, suburban și regional. Un site conform respectă principiile WCAG: contrast bun, text alternativ la imagini, navigare din tastatură, formulare clare și o declarație de accesibilitate. Amenzile pentru furnizori ajung la 15.000 de lei.
+
+Imaginează-ți un client care vrea să cumpere de pe site-ul tău, dar nu vede bine, folosește doar tastatura sau ascultă pagina cu un cititor de ecran. Dacă butonul „Adaugă în coș” nu poate fi găsit sau formularul de comandă nu îi spune ce a greșit, clientul pleacă, iar din iunie 2025 asta nu mai e doar o vânzare pierdută, ci și o problemă legală. Vestea bună este că **accesibilitatea site-ului** se poate verifica și îmbunătăți pas cu pas, iar în acest ghid afli exact ce cere **Legea 232/2022** și cum te conformezi.
+
+## Ce este Legea 232/2022, pe scurt
+
+**Legea nr. 232/2022** privind cerințele de accesibilitate aplicabile produselor și serviciilor transpune în România Directiva europeană 2019/882, cunoscută și ca **Actul european privind accesibilitatea**. Legea a fost publicată în Monitorul Oficial nr. 743 din 25 iulie 2022 și se aplică din **28 iunie 2025**.
+
+Scopul ei este simplu: persoanele cu dizabilități și persoanele în vârstă trebuie să poată folosi produsele și serviciile de zi cu zi la fel ca toți ceilalți. Printre serviciile vizate se află și **serviciile de comerț electronic**, adică vânzarea la distanță, prin site-uri web și aplicații mobile, către consumatori.
+
+## Pe cine se aplică legea și cine e scutit
+
+### Firmele vizate
+
+Dacă vinzi online către **consumatori** (persoane fizice) și clientul poate încheia un contract direct pe site sau în aplicație, legea te privește. Asta include, în principal:
+
+- **magazinele online** care vând produse către persoane fizice;
+- firmele care vând **servicii online** către consumatori (rezervări, abonamente, comenzi);
+- **aplicațiile mobile** prin care se fac cumpărături sau rezervări.
+
+Un site de prezentare care doar descrie firma, fără posibilitatea de a cumpăra sau de a încheia un contract online, nu intră în definiția comerțului electronic din lege. Chiar și așa, un site accesibil rămâne o idee bună pentru orice afacere.
+
+### Cine e scutit
+
+Aici trebuie să fii atent. Directiva europeană scutește de cerințele de accesibilitate **microîntreprinderile care prestează servicii**, adică firmele cu **mai puțin de 10 angajați** și o cifră de afaceri anuală sau un bilanț de **cel mult echivalentul în lei a 2 milioane de euro**.
+
+Textul legii românești este însă mai restrâns. Art. 4 alin. (5) scutește microîntreprinderile doar de obligația de la alin. (3), care privește serviciile de transport urban, suburban și regional. Legea nu spune explicit că și **magazinele online** ale microîntreprinderilor sunt scutite, așa că cea mai sigură variantă este să pornești de la ideea că cerințele se aplică și să ceri părerea unui jurist.
+
+Mai există câteva excepții de reținut:
+
+- **conținutul arhivat**, adică paginile care nu mai sunt actualizate sau modificate după 28 iunie 2025;
+- situațiile în care conformarea ar însemna o **schimbare fundamentală** a serviciului sau o **sarcină disproporționată** pentru firmă. Aici nu e suficient să declari asta: trebuie să faci o evaluare scrisă, să o păstrezi 5 ani și să anunți autoritatea.
+
+Dacă nu ești sigur în ce categorie se încadrează firma ta, verifică numărul de angajați și cifra de afaceri din ultimul an și discută cu contabilul sau cu un jurist.
+
+### Ce riști dacă nu te conformezi
+
+Pentru serviciile de comerț electronic, controlul îl face **Autoritatea pentru Digitalizarea României**. Legea prevede amenzi contravenționale pentru furnizorii de servicii, în funcție de obligația încălcată, între **5.000 și 15.000 de lei**. De exemplu, dacă serviciul nu respectă cerințele de accesibilitate, amenda este între 6.000 și 12.000 de lei.
+
+Pe lângă amendă, contează și reputația. Un client care nu poate finaliza comanda nu se mai întoarce și le spune și altora.
+
+## Ce înseamnă concret un site accesibil
+
+Legea cere ca serviciul să fie **perceptibil, operabil, ușor de înțeles și robust**. Aceste patru principii vin din standardul internațional **WCAG** (Web Content Accessibility Guidelines, adică ghidurile de accesibilitate pentru conținutul web), pe care se bazează și standardul european folosit pentru conformare. În practică, iată ce înseamnă.
+
+### Contrast suficient între text și fundal
+
+Textul gri deschis pe fundal alb arată elegant, dar e greu de citit pentru mulți oameni. WCAG recomandă un **raport de contrast de cel puțin 4,5:1** pentru textul obișnuit. Poți verifica asta gratuit cu instrumente de verificare a contrastului.
+
+### Text alternativ la imagini
+
+Fiecare imagine care transmite informație are nevoie de un **text alternativ** (atributul „alt”), pe care îl citesc cititoarele de ecran. Pentru un magazin online, asta înseamnă că poza produsului trebuie descrisă, de exemplu „Rochie de vară din in, culoare bleumarin”, nu „IMG_2041”.
+
+### Navigare doar din tastatură
+
+Încearcă să parcurgi site-ul folosind doar tasta **Tab** și **Enter**. Trebuie să poți ajunge la meniu, la produse, la coș și la plata comenzii, iar elementul selectat trebuie să fie **vizibil** pe ecran. Ferestrele care apar peste pagină trebuie să se poată închide și fără mouse.
+
+### Formulare clare
+
+Formularele sunt locul unde se pierd cei mai mulți clienți. Un formular accesibil are:
+
+- **etichete vizibile** pentru fiecare câmp, nu doar text gri în interiorul câmpului;
+- **mesaje de eroare clare**, care spun exact ce trebuie corectat;
+- câmpuri obligatorii marcate în mod evident, nu doar prin culoare.
+
+### Structură logică și text ușor de înțeles
+
+Titlurile trebuie să urmeze o ordine logică, linkurile să aibă texte clare (nu „click aici”), iar informația să nu fie transmisă **doar prin culoare**. Site-ul trebuie să funcționeze bine și la mărirea textului, inclusiv pe telefon.
+
+### Informații despre accesibilitate
+
+Legea cere furnizorilor de servicii să explice **cum îndeplinește serviciul cerințele de accesibilitate**, iar informația să fie publică și disponibilă cât timp oferi serviciul. Cea mai simplă soluție este o **pagină sau o declarație de accesibilitate** pe site.
+
+## Checklist de verificare rapidă
+
+Poți face singur o primă verificare în mai puțin de o oră. Folosește tabelul de mai jos:
+
+| Ce verifici | Cum verifici | Semn că e o problemă |
+|---|---|---|
+| Contrastul textului | Un instrument gratuit de verificare a contrastului | Text gri pe fundal deschis, greu de citit |
+| Text alternativ | Inspectează imaginile sau folosește un cititor de ecran | Imagini fără descriere sau cu nume de fișier |
+| Tastatura | Navighează doar cu Tab și Enter | Nu vezi unde te afli sau nu poți plasa comanda |
+| Formulare | Trimite un formular completat greșit | Eroarea nu spune ce trebuie corectat |
+| Mărirea textului | Mărește pagina la 200% | Textul se suprapune sau dispare |
+| Declarația de accesibilitate | Caută pagina pe site | Nu există nicio informație despre accesibilitate |
+
+Pentru o analiză mai completă, există și instrumente automate gratuite, de exemplu **Lighthouse**, inclus în browserul Chrome. Reține însă că testele automate găsesc doar o parte din probleme, așa că verificarea manuală rămâne necesară.
+
+## Pașii, pe scurt
+
+1. **Stabilește dacă te privește legea** — Verifică dacă vinzi online către consumatori și dacă firma ta e microîntreprindere.
+2. **Fă un audit al site-ului** — Parcurge checklist-ul de verificare rapidă și notează toate problemele găsite.
+3. **Stabilește prioritățile** — Începe cu procesul de cumpărare: căutarea, fișa produsului, coșul și plata.
+4. **Corectează problemele** — Rezolvă contrastul, textele alternative, navigarea din tastatură, formularele și structura paginilor.
+5. **Publică declarația de accesibilitate** — Explică pe site cum îndeplinește serviciul cerințele legii.
+6. **Verifică periodic** — Fiecare pagină, produs sau funcție nouă trebuie să respecte aceleași reguli.
+
+## Concluzie
+
+Legea 232/2022 nu este doar o obligație birocratică. Un site accesibil este mai ușor de folosit pentru **toți** clienții, de la cei cu dizabilități până la cei care cumpără de pe telefon, în grabă, în lumina soarelui. Pe scurt: verifică dacă legea se aplică firmei tale, fă un audit, corectează problemele începând cu procesul de comandă și publică informațiile despre accesibilitate.
+
+Dacă vrei un site sau un magazin online gândit de la început să fie accesibil, echipa WebIdentity te poate ajuta. Vezi serviciul de [creare website și magazin online](/servicii/creare-website-magazine-online/) sau, dacă site-ul tău actual are nevoie de îmbunătățiri, află mai multe despre [redesign site](/servicii/landing-page-redesign-site/). Pentru o discuție despre situația ta, [contactează-ne](/contact/).
+
+**Întrebări frecvente:**
+- **De când se aplică Legea 232/2022?** Legea se aplică din 28 iunie 2025 pentru serviciile furnizate consumatorilor după această dată. Pentru unele situații existente, cum sunt contractele încheiate înainte de această dată, legea prevede perioade de tranziție.
+- **Firma mea are 5 angajați. Trebuie să îmi fac site-ul accesibil?** Textul legii românești scutește microîntreprinderile (sub 10 angajați și cifră de afaceri sau bilanț de cel mult echivalentul a 2 milioane de euro) doar pentru serviciile de transport urban, suburban și regional, deși directiva europeană prevede o scutire mai largă. Dacă ai un magazin online, cel mai sigur este să aplici cerințele și să ceri părerea unui jurist. Oricum, un site accesibil îți aduce mai mulți clienți.
+- **Cine verifică accesibilitatea magazinelor online?** Pentru serviciile de comerț electronic, autoritatea competentă este Autoritatea pentru Digitalizarea României. Ea poate face controale și poate aplica amenzile prevăzute de lege.
+- **Ce este WCAG?** WCAG (Web Content Accessibility Guidelines) este un set internațional de reguli pentru conținut web accesibil. Este cea mai folosită referință atunci când verifici dacă un site poate fi folosit de persoanele cu dizabilități.
+- **Pot face site-ul accesibil cu un plugin instalat rapid?** Pluginurile care adaugă un buton de accesibilitate pot ajuta la mici ajustări, dar nu rezolvă problemele de fond, cum ar fi formularele neclare, imaginile fără descriere sau navigarea imposibilă din tastatură. Conformarea reală înseamnă corectarea site-ului în sine.
+
 ### Agenți AI de cumpărături: pregătește-ți magazinul
 URL: https://webidentity.ro/articole/magazin-online-pregatit-pentru-agenti-ai-de-cumparaturi/
 
