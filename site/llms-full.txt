@@ -269,6 +269,126 @@ WEB IDENTITY oferă servicii de găzduire, domeniu și mentenanță pentru websi
 
 ## Articole
 
+### Cât costă un site de prezentare în 2027
+URL: https://webidentity.ro/articole/cat-costa-un-site-de-prezentare-2027/
+
+**TL;DR:** Un site de prezentare pornește, orientativ, de la aproximativ 1.000 de lei pentru un șablon adaptat și poate depăși 2.500 € pentru un design realizat de la zero. Prețul depinde de design, numărul de pagini, texte, limbi și funcții. La suma din ofertă adaugi domeniul, găzduirea, mentenanța și TVA, acolo unde se aplică.
+
+Ceri trei oferte pentru același site și primești trei prețuri complet diferite: unul de 1.000 de lei, unul de 1.000 de euro și unul de peste 2.500 de euro. Fără să știi ce se află în spatele fiecărei sume, e greu să-ți dai seama care este corectă pentru firma ta. În ghidul de mai jos afli **cât costă un site de prezentare** în 2027, ce plătești de fapt și ce să întrebi înainte să semnezi.
+
+## Cât costă un site de prezentare, pe scurt
+
+Pe paginile publice de prețuri consultate în a doua parte a anului 2026, prețurile merg de la **aproximativ 1.000 de lei** pentru un șablon adaptat până la **peste 2.500 de euro** pentru un design realizat de la zero.
+
+| Tip de site | Preț de pornire orientativ | Ce primești de obicei |
+|---|---|---|
+| Șablon adaptat | 1.000 de lei – 500 € | Temă gata făcută, culorile și logo-ul tău, puține pagini, texte trimise de tine |
+| Site construit pe nevoile firmei | 750 – 1.500 € | Structură gândită pentru serviciile tale, mai multe pagini, SEO de bază |
+| Design complet la comandă | de la 2.000 € | Grafică unică, mai multe runde de revizii, funcții speciale |
+
+Ia aceste sume ca **repere, nu ca tarife fixe**. Nu toți furnizorii includ aceleași lucruri, iar unii afișează prețul fără TVA.
+
+## Ce influențează prețul
+
+### Șablon sau design la comandă
+
+Un **șablon** este un design gata făcut, pe care se pun logo-ul, culorile și textele tale. Costă mai puțin și se livrează mai repede, dar structura lui a fost gândită pentru oricine, nu pentru firma ta.
+
+Un **design la comandă** pornește de la clienții tăi și de la ce vrei să facă ei pe site. Merită banii când concurezi pe o piață aglomerată sau când imaginea firmei cântărește mult în decizie. Pentru o firmă la început, cu servicii simple, un șablon bine adaptat poate fi suficient.
+
+### Numărul de pagini
+
+Cinci pagini (Acasă, Despre noi, Servicii, Portofoliu, Contact) ajung pentru multe firme mici. Dacă vrei câte o pagină pentru fiecare serviciu, volumul de lucru crește și, odată cu el, prețul.
+
+Întreabă și ce înseamnă „o pagină” în ofertă. O pagină scurtă de contact nu cere aceeași muncă precum una de serviciu, cu texte, imagini și întrebări frecvente.
+
+### Textele și fotografiile
+
+Multe oferte pornesc de la ideea că **textele le trimiți tu**. Dacă vrei să fie scrise de un specialist, costul apare separat sau într-un pachet mai mare.
+
+La fel stau lucrurile cu fotografiile. Imaginile cu echipa, sediul și lucrările tale conving mai bine decât cele cumpărate dintr-o bancă de imagini, dar o ședință foto se plătește separat.
+
+### Limbile
+
+O versiune în engleză nu înseamnă doar traducerea textelor. Trebuie refăcute meniurile, formularele și setările pentru Google. Întreabă dacă prețul pentru o limbă în plus **include și traducerea**, pentru că uneori acoperă doar partea tehnică.
+
+### Funcțiile speciale
+
+Un formular de contact este, de regulă, inclus. Programările online, calculatoarele de preț, zonele cu parolă sau legătura cu alte programe ale firmei cer timp de dezvoltare și testare. Pune pe listă doar ce vei folosi în primul an. Restul se poate adăuga mai târziu.
+
+## Costurile care se uită
+
+Prețul de realizare este doar prima parte. Ca să știi bugetul real, adună și cheltuielile de mai jos.
+
+- **Domeniul** (adresa site-ului). Registrul național al domeniilor .ro, RoTLD, afișează un tarif de 12 € + TVA pe an. La alți furnizori, prețul poate fi diferit.
+- **Găzduirea** (spațiul pe serverul unde stă site-ul). Pentru un site mic, reperele publice sunt de aproximativ 100 – 500 de lei pe an. Verifică **prețul de reînnoire**, care poate fi de câteva ori mai mare decât cel promoțional.
+- **Mentenanța** (actualizări, copii de siguranță, securitate). Abonamentele pornesc, orientativ, de la 150 – 200 de lei pe lună și cresc odată cu numărul de ore incluse.
+- **TVA**. O ofertă de „1.000 € + TVA” înseamnă 1.210 € la cota standard de 21%. Dacă firma ta nu este plătitoare de TVA, nu poți deduce diferența, deci ea devine cost.
+- **Modificările ulterioare**. O pagină nouă sau un text schimbat după lansare se pot factura la oră ori pot intra într-un abonament.
+
+### Calculează costul pe primul an
+
+Folosește o formulă simplă: **realizare + domeniu + găzduire + mentenanță pe 12 luni + texte și fotografii + TVA**, acolo unde se aplică.
+
+Un site ieftin la început, cu un abonament lunar obligatoriu, poate ajunge să coste mai mult decât unul plătit integral de la început. De aceea merită să calculezi și totalul pe doi sau trei ani.
+
+## Cum compari două oferte
+
+Nu compara doar suma de la final. Pune ofertele una lângă alta și verifică aceleași puncte:
+
+| Ce compari | Ce trebuie să scrie clar în ofertă |
+|---|---|
+| Pagini | Câte sunt și ce conține fiecare |
+| Design | Șablon sau creație proprie, câte runde de modificări |
+| Conținut | Cine scrie textele și cine asigură imaginile |
+| SEO | Ce se configurează concret, nu doar „optimizare SEO” |
+| Termen | Data livrării și ce se întâmplă dacă întârzie |
+| Costuri anuale | Domeniu, găzduire, mentenanță, preț de reînnoire |
+| Preț final | Cu sau fără TVA |
+
+Dacă un punct lipsește, cere completarea **în scris**. O ofertă mai scumpă, dar completă, poate fi de fapt cea mai avantajoasă.
+
+### Ce întrebi înainte să semnezi
+
+- Domeniul va fi înregistrat **pe numele firmei mele**?
+- Primesc toate accesele: administrare site, găzduire, domeniu?
+- Pot muta site-ul la alt furnizor dacă încetăm colaborarea?
+- Câte modificări sunt incluse și cât costă cele în plus?
+- Există o perioadă minimă de contract pentru vreun serviciu?
+- Cine repară o eroare apărută după lansare și în cât timp?
+
+Un furnizor serios răspunde fără ocolișuri. Răspunsurile vagi despre acces și proprietate sunt un motiv bun să cauți mai departe.
+
+## Cât costă la WebIdentity
+
+La WebIdentity, un site **Esențial pornește de la 790 €**, iar unul **Profesional de la 1.390 €**. Primul este gândit pentru cel mult 5 pagini, al doilea pentru cel mult 12 pagini plus blog. Realizarea site-ului se plătește o singură dată.
+
+Prețurile afișate sunt finale, pentru că firma nu este plătitoare de TVA. Plata se face în lei, la cursul BNR din ziua plății. Cerințele suplimentare se analizează înainte de începerea lucrului, ca să știi din timp dacă schimbă oferta.
+
+Vezi ce include fiecare pachet pe pagina de [creare website](/servicii/creare-website-magazine-online/) și toate tarifele pe pagina de [prețuri](/preturi/).
+
+## Pașii, pe scurt
+
+1. **Stabilește scopul** — Decide ce vrei să facă vizitatorul: să sune, să ceară o ofertă sau să se programeze.
+2. **Fă lista de pagini** — Notează doar paginile de care ai nevoie la lansare.
+3. **Verifică ce materiale ai** — Texte, fotografii, logo; ce lipsește intră în buget.
+4. **Cere două sau trei oferte** — Trimite tuturor aceeași descriere, ca să poți compara corect.
+5. **Calculează costul pe primul an** — Adună realizarea, costurile anuale și TVA.
+6. **Clarifică totul în contract** — Pagini, termen, accese, modificări și proprietatea domeniului.
+
+## Concluzie
+
+Cât costă un site de prezentare depinde de design, de numărul de pagini, de conținut și de funcții, iar suma din ofertă nu spune toată povestea. Compară ce este inclus, calculează costul pe primul an și asigură-te că domeniul și accesele rămân ale tale.
+
+Vrei un preț clar pentru proiectul tău? [Scrie-ne](/contact/) ce face firma ta, de ce pagini ai nevoie și ce materiale ai deja. Echipa WebIdentity îți recomandă varianta potrivită și îți spune de la început cât costă.
+
+**Întrebări frecvente:**
+- **Cât costă un site de prezentare pentru o firmă mică?** Orientativ, prețurile publice pornesc de la aproximativ 1.000 de lei pentru un șablon adaptat și pot depăși 2.500 € pentru un design la comandă. La WebIdentity, un site Esențial pornește de la 790 €, preț final.
+- **Ce costuri am în fiecare an după lansare?** Plătești cel puțin domeniul și găzduirea. Dacă nu vrei să te ocupi singur de actualizări, copii de siguranță și securitate, adaugă și un abonament de mentenanță.
+- **De ce diferă atât de mult ofertele pentru același site?** Pentru că rareori descriu același lucru. O ofertă poate include texte, design propriu și SEO, iar alta doar instalarea unui șablon, așa că trebuie să compari conținutul, nu doar suma.
+- **Este mai ieftin să îmi fac singur site-ul?** Ca bani plătiți, de obicei da, pentru că rămân domeniul, găzduirea și eventualele extensii. Pune însă la socoteală și orele de lucru, de la configurare și texte până la rezolvarea erorilor.
+- **Pot începe cu un site mic și să îl extind mai târziu?** Da, și de multe ori este o alegere bună pentru un buget limitat. Întreabă de la început dacă platforma permite adăugarea de pagini, limbi și funcții noi fără să refaci tot site-ul.
+
 ### Accesibilitate site: ce cere Legea 232/2022
 URL: https://webidentity.ro/articole/accesibilitate-site-legea-232-2022-ghid/
 
