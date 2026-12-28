@@ -8,7 +8,8 @@
  *                                                                  → email către Felix cu imaginea și textul
  *   POST {"actiune":"stare","chei":["..."]}                        → starea fiecărei postări (asteapta, modificare, programata, postata ...)
  *   POST {"actiune":"pagina"}                                      → postările de pe pagină (ultimele 30 de zile + programate), cu „agent” true/false
- *   POST {"actiune":"expira","cheie":"..."}                       → postarea neaprobată la timp nu se mai publică
+ *   POST {"actiune":"instagram"}                                   → publică pe Instagram postările aprobate a căror oră a venit
+ *   POST {"actiune":"expira","cheie":"..."}                      → postarea neaprobată la timp nu se mai publică
  *   POST {"actiune":"comenzi"} / {"actiune":"comanda-preluata","id":N} → comenzile „Postare Facebook” primite pe email
  * Autorizare: câmpul "secret" din JSON = blog_secret (la fel ca blog-api.php). Detalii în _lib/facebook.php.
  */
@@ -61,7 +62,24 @@ try {
         if ((string) $data['id'] !== blog_cfg('facebook_page_id')) {
             out(200, ['ok' => false, 'eroare' => 'cheia nu este a paginii ' . blog_cfg('facebook_page_id') . ' (este a lui „' . ($data['name'] ?? '?') . '”, id ' . $data['id'] . '). Trebuie cheia PAGINII, nu a contului personal.']);
         }
-        out(200, ['ok' => true, 'pagina' => (string) ($data['name'] ?? '')]);
+        $ig = ig_cont(true);
+        $igInfo = ['instagram' => $ig !== '', 'gd' => function_exists('imagecreatefrompng')];
+        if ($ig !== '') {
+            [$ci, $di] = fb_graph('GET', $ig, ['fields' => 'username']);
+            $igInfo['instagram_cont'] = $ci === 200 ? (string) ($di['username'] ?? '') : '';
+            if ($ci !== 200) {
+                $igInfo['instagram_eroare'] = fb_eroare($di);
+            }
+        } else {
+            $c = is_file(IG_CACHE) ? json_decode((string) file_get_contents(IG_CACHE), true) : [];
+            $igInfo['instagram_eroare'] = (string) (($c['eroare'] ?? '') ?: 'pagina nu are un cont de Instagram profesional legat (sau cheia nu are dreptul instagram_basic)');
+        }
+        out(200, ['ok' => true, 'pagina' => (string) ($data['name'] ?? '')] + $igInfo);
+    }
+
+    if ($actiune === 'instagram') {
+        // laptopul cheamă asta din 15 în 15 minute: publică pe Instagram postările aprobate a căror oră a venit
+        out(200, ['ok' => true, 'rezultate' => ig_scadente()]);
     }
 
     if ($actiune === 'pagina') {
@@ -188,6 +206,9 @@ try {
             '',
             'Dacă nu răspunzi, nu se publică nimic.',
         ];
+        if (ig_cont() !== '') {
+            array_splice($lines, 10, 0,['Pe Instagram se publică aceeași imagine și același text, la aceeași oră; acolo linkurile nu se pot apăsa, așa că apare doar numele site-ului (ex. „webidentity.ro (link în bio)”).', '']);
+        }
         if ($note !== '') {
             array_push($lines, '', '────────── CE FAC COMPETITORII ──────────', $note);
         }
